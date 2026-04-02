@@ -16,19 +16,23 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 MAX_POLLS = 50
+ADMIN_ID = 8162524828
 
-# chat_id -> {"admin_id": int, "branding_mode": bool, "polls": list}
+# chat_id -> {"branding_mode": bool, "polls": list}
 sessions = {}
 
 
 def get_session(chat_id: int) -> dict:
     if chat_id not in sessions:
         sessions[chat_id] = {
-            "admin_id": None,
             "branding_mode": False,
             "polls": [],
         }
     return sessions[chat_id]
+
+
+def is_admin(user_id: int) -> bool:
+    return user_id == ADMIN_ID
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -47,10 +51,7 @@ async def branding_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -
     user_id = update.effective_user.id
     session = get_session(chat_id)
 
-    if session["admin_id"] is None:
-        session["admin_id"] = user_id
-
-    if session["admin_id"] != user_id:
+    if not is_admin(user_id):
         await update.message.reply_text(
             "❌ Sirf admin is command ka use kar sakta hai."
         )
@@ -70,7 +71,7 @@ async def convert_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     user_id = update.effective_user.id
     session = get_session(chat_id)
 
-    if session["admin_id"] != user_id:
+    if not is_admin(user_id):
         await update.message.reply_text(
             "❌ Sirf admin is command ka use kar sakta hai."
         )
