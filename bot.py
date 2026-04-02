@@ -111,7 +111,7 @@ async def convert_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
                 type="quiz",
                 correct_option_id=poll_data["correct_option_id"],
                 is_anonymous=True,
-                explanation=poll_data.get("explanation", None),
+                explanation="@SansaQuiz For Neet/Jee Quizzes.",
             )
         except Exception as e:
             logger.error(f"Poll {i} bhejne mein error: {e}")
