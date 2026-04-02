@@ -48,6 +48,19 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 - `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
 - `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
 
+## Telegram Bot
+
+A Python-based Telegram bot (`bot.py`) that handles quiz poll branding.
+
+- **Runtime**: Python 3.11 + python-telegram-bot library
+- **Workflow**: "Telegram Bot" — runs `python3 bot.py`
+- **Commands**:
+  - `/start` — welcome message
+  - `/branding` — admin activates branding mode; bot starts collecting quiz polls
+  - `/convert` — bot resends all collected polls with `【@DrQuizRobot】` at end of question, anonymous mode, correct answer preserved
+- **Limits**: Max 50 quiz polls per session
+- **Token**: `TELEGRAM_BOT_TOKEN` secret
+
 ## Packages
 
 ### `artifacts/api-server` (`@workspace/api-server`)
